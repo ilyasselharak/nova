@@ -1,0 +1,251 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-heading: var(--font-display);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-lilas: var(--lilas);
+  --color-pale: var(--pale);
+  --color-fluo: var(--fluo);
+  --color-cedar: var(--cedar);
+  --color-nova: var(--nova);
+  --color-nova-strong: var(--nova-strong);
+  --color-halo: var(--halo);
+  --color-spark: var(--spark);
+  --color-aube: var(--aube);
+  --color-success: var(--success);
+  --color-success-strong: var(--success-strong);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-rule: var(--rule);
+  --shadow-sheet: var(--shadow-sheet);
+  --shadow-card: var(--shadow-card);
+  --shadow-lift: var(--shadow-lift);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* ─── ElectroNova tokens ───────────────────────────────────
+   Dawn, not night: a cool paper (aube), indigo ink (nuit) for text, Nova blue for every action,
+   a pale halo for selected answers, and one pink spark kept for the guiding star only: the logo,
+   the lit steps of the progress trail and the "Meilleur choix" mark. */
+:root {
+  --font-display: var(--font-body), system-ui, sans-serif;
+  --ink-base: #1e2257;
+  --nova: #3d4bf0;
+  --nova-strong: #2a33c4;
+  --halo: #dce3ff;
+  --spark: #ff6f9c;
+  --aube: #f4f6fc;
+  --brand: var(--nova);
+  --brand-strong: var(--nova-strong);
+  --lilas: var(--halo);
+  --pale: #eaeefa;
+  --fluo: var(--spark);
+  --cedar: #4a4f7a;
+  --rule: #d6dcef;
+  --background: var(--aube);
+  --foreground: var(--ink-base);
+  --card: #ffffff;
+  --card-foreground: var(--ink-base);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink-base);
+  --primary: var(--nova);
+  --primary-foreground: #ffffff;
+  --secondary: var(--halo);
+  --secondary-foreground: var(--ink-base);
+  --muted: #eaeefa;
+  --muted-foreground: #565b82;
+  --accent: var(--halo);
+  --accent-foreground: var(--ink-base);
+  --ink: var(--ink-base);
+  --ink-foreground: #ffffff;
+  --success: #12795a;
+  --success-strong: #0b5e45;
+  --destructive: #b42a3c;
+  --border: #d6dcef;
+  --input: #9aa1c4;
+  --ring: var(--nova);
+  --chart-1: #3d4bf0;
+  --chart-2: #ff6f9c;
+  --chart-3: #1e2257;
+  --chart-4: #565b82;
+  --chart-5: #9aa6ff;
+  --radius: 0.75rem;
+  --shadow-card: none;
+  --shadow-lift: 0 18px 36px -24px rgb(30 34 87 / 0.55);
+  --shadow-sheet: 0 1px 0 rgb(30 34 87 / 0.1);
+  --sidebar: #ffffff;
+  --sidebar-foreground: var(--ink-base);
+  --sidebar-primary: var(--nova);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eaeefa;
+  --sidebar-accent-foreground: var(--ink-base);
+  --sidebar-border: #d6dcef;
+  --sidebar-ring: var(--nova);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+@layer base {
+  h1, h2, h3, h4 {
+    @apply font-heading tracking-tight;
+  }
+  ::selection {
+    background: var(--fluo);
+    color: var(--ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Headline voice: the same family, a touch wider (HEXP) and tighter. Questions read like a sentence. */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variation-settings: "HEXP" 40;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+/* ─── The guiding-star trail (progress of the guide) ───────
+   One star per question. Answered ones are lit pink, the current one is a Nova-blue ring,
+   the ones ahead are quiet dots. The line between them fills as the shopper goes. */
+.trail { display: flex; align-items: center; gap: 0; }
+.trail-step { position: relative; display: grid; place-items: center; width: 28px; height: 28px; flex: none; }
+.trail-step svg { width: 18px; height: 18px; transition: transform 0.25s ease, color 0.25s ease; color: var(--rule); }
+.trail-step[data-state="done"] svg { color: var(--spark); }
+.trail-step[data-state="current"] svg { color: var(--nova); transform: scale(1.35); }
+.trail-line { height: 2px; flex: 1; min-width: 10px; background: var(--rule); border-radius: 2px; }
+.trail-line[data-done="true"] { background: var(--spark); }
+.trail-end svg { width: 26px; height: 26px; }
+
+/* Big answer: a whole-width button, 64 px tall at least, reachable by the thumb. */
+.answer {
+  display: flex; align-items: center; gap: 0.9rem; width: 100%; min-height: 64px;
+  padding: 0.9rem 1.15rem; border-radius: 20px; background: #fff; text-align: start;
+  border: 2px solid var(--rule); font-size: 1.125rem; font-weight: 500; line-height: 1.3;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.answer.tile { flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.answer:hover { border-color: var(--nova); }
+.answer[aria-pressed="true"] { border-color: var(--nova); background: var(--halo); }
+.answer:focus-visible { outline: 3px solid var(--nova); outline-offset: 2px; }
+.answer .tick { margin-inline-start: auto; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; border: 2px solid var(--rule); flex: none; }
+.answer[aria-pressed="true"] .tick { background: var(--nova); border-color: var(--nova); color: #fff; }
+
+/* A step coming in, once, when the shopper answers (motion that answers an action). */
+@keyframes step-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.step-in { animation: step-in 0.28s ease-out; }
+
+/* The result: the best pick's star lights up once. */
+@keyframes spark-on { 0% { transform: scale(0.4) rotate(-30deg); opacity: 0; } 70% { transform: scale(1.15) rotate(6deg); opacity: 1; } 100% { transform: scale(1) rotate(0); } }
+.spark-on { animation: spark-on 0.6s cubic-bezier(.2,.8,.3,1.2) both; }
+
+@utility container-page {
+  @apply mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-8;
+}
+
+/* Figures of prices and sizes. */
+@utility price {
+  font-variant-numeric: lining-nums proportional-nums;
+}
+
+/* Room for the mobile bottom navigation (64px + safe area). */
+@utility pb-bottom-nav {
+  padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.prose-store {
+  @apply text-[15px] leading-7 text-foreground/85;
+}
+.prose-store p { @apply mb-4; }
+.prose-store ul { @apply mb-4 list-disc ps-5; }
+.prose-store li { @apply mb-1; }
+.prose-store h2, .prose-store h3 { @apply mt-6 mb-3 font-semibold text-foreground; }
+
+/* ─── Arabic (RTL) ─────────────────────────────────────────
+   Readex Pro draws Arabic. Tight tracking would break joined letterforms, and Arabic needs
+   more line height than the Latin headings. */
+html:lang(ar) * {
+  letter-spacing: 0 !important;
+}
+html:lang(ar) :is(h1, h2, h3, .display) {
+  line-height: 1.5;
+  font-variation-settings: "HEXP" 0;
+}
+html:lang(ar) .answer { font-size: 1.15rem; line-height: 1.55; }
+html:lang(ar) body { line-height: 1.7; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
