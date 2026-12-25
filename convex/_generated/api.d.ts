@@ -35,6 +35,7 @@ import type * as lib_slug from "../lib/slug.js";
 import type * as lib_specs from "../lib/specs.js";
 import type * as orders from "../orders.js";
 import type * as products from "../products.js";
+import type * as publishTools from "../publishTools.js";
 import type * as seed from "../seed.js";
 import type * as seo from "../seo.js";
 import type * as seoBulk from "../seoBulk.js";
@@ -76,6 +77,7 @@ declare const fullApi: ApiFromModules<{
   "lib/specs": typeof lib_specs;
   orders: typeof orders;
   products: typeof products;
+  publishTools: typeof publishTools;
   seed: typeof seed;
   seo: typeof seo;
   seoBulk: typeof seoBulk;
