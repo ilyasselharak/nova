@@ -23,7 +23,7 @@ export default async function ConfirmationPage({ params }: PageProps<"/[lang]/co
   // Per request: reads the buyer's cookie and session.
   await connection();
   const { number } = await params;
-  if (!/^SH\d{6}-[A-Z0-9]{4}$/.test(number)) notFound();
+  if (!/^ME\d{6}-[A-Z0-9]{4}$/.test(number)) notFound();
   const jar = await cookies();
   const [cookieNumber, token] = (jar.get(LAST_ORDER_COOKIE)?.value ?? "").split(".");
   // Details (PII) are only returned to the buyer's browser (cookie token) or the account owner
