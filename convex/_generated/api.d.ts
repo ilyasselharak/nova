@@ -12,6 +12,7 @@ import type * as admin from "../admin.js";
 import type * as catalog from "../catalog.js";
 import type * as catalogImport from "../catalogImport.js";
 import type * as crons from "../crons.js";
+import type * as darnaOrders from "../darnaOrders.js";
 import type * as delivery from "../delivery.js";
 import type * as electrodarna from "../electrodarna.js";
 import type * as faq from "../faq.js";
@@ -54,6 +55,7 @@ declare const fullApi: ApiFromModules<{
   catalog: typeof catalog;
   catalogImport: typeof catalogImport;
   crons: typeof crons;
+  darnaOrders: typeof darnaOrders;
   delivery: typeof delivery;
   electrodarna: typeof electrodarna;
   faq: typeof faq;
