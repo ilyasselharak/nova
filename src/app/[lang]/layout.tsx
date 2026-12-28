@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Readex_Pro } from "next/font/google";
+import { GoogleTagManager } from "@/components/google-tag-manager";
 import { Providers } from "@/components/providers";
 import { VercelAnalytics } from "@/components/vercel-analytics";
 import { I18nProvider } from "@/i18n/client";
@@ -59,6 +60,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         <I18nProvider locale={locale} t={t}>
           <Providers>{children}</Providers>
         </I18nProvider>
+        <GoogleTagManager />
         {/* The script only exists on Vercel. */}
         {process.env.VERCEL ? <VercelAnalytics /> : null}
       </body>
